@@ -1,0 +1,14 @@
+{
+  "name": "latency_over_lambda",
+  "description": "t_round, t_ready and round energy for every lambda, exact (fsm) vs naive slot costing; no in-round sync",
+  "base": {
+    "radio": "NARROWBAND", "payload": 38,
+    "circuit": {"preset": "default", "efficiency_out": 0.85},
+    "protocol": {"type": "glossy", "H": 5, "R": 2, "E": 0},
+    "nodes": 20, "maxnodes": 20, "tsync": 60, "mode": "fsm"
+  },
+  "sweep": {"mode": ["fsm", "naive"]},
+  "lambda": "all",
+  "outputs": ["rho", "plan.t_round0", "plan.t_ready0", "plan.e_round0", "plan.sequence"],
+  "out": "results/latency_over_lambda.csv"
+}

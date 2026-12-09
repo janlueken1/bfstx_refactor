@@ -1,0 +1,14 @@
+{
+  "name": "scalability_cap",
+  "description": "best t_round (min t_ready) over network size N, for several capacitors; max N per latency bound is derived in the plot script",
+  "base": {
+    "radio": "NARROWBAND", "payload": 38,
+    "circuit": {"preset": "camaroptera"},
+    "protocol": {"type": "glossy", "H": 5, "R": 2, "E": 0},
+    "nodes": 40, "maxnodes": 1000, "tsync": 2, "mode": "fsm"
+  },
+  "sweep": {"circuit.capacitance": [220e-6, 3300e-6, 33000e-6], "nodes": {"range": [5, 999]}},
+  "outputs": ["best_tready.lam", "best_tready.t_round", "best_tready.t_ready", "best_tready.Ns",
+              "best_tready.lam_max", "lam_cap", "lam_sync"],
+  "out": "results/scalability_cap.csv"
+}

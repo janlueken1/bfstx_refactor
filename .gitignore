@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.egg-info/
+results/
+figures/
+.pytest_cache/
+.idea/
+.vscode/
+
+# Claude Code (local only)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# personal paper notes
+docs/paper_plan.md
+docs/paper_checklist.md
+
+# empty sandbox mount artefacts in the project root
+/.bash_profile
+/.bashrc
+/.gitconfig
+/.gitmodules
+/.mcp.json
+/.profile
+/.ripgreprc
+/.zprofile
+/.zshrc
+/.idea
+/.vscode

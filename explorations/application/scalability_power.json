@@ -1,0 +1,14 @@
+{
+  "name": "scalability_power",
+  "description": "like scalability_cap, but varying harvested power (default circuit, 33 mF)",
+  "base": {
+    "radio": "NARROWBAND", "payload": 38,
+    "circuit": {"preset": "default", "efficiency_out": 0.85},
+    "protocol": {"type": "glossy", "H": 5, "R": 2, "E": 0},
+    "nodes": 40, "maxnodes": 1000, "tsync": 2, "mode": "fsm"
+  },
+  "sweep": {"circuit.power": [0.2e-3, 0.5e-3, 1e-3], "nodes": {"range": [5, 999]}},
+  "outputs": ["best_tready.lam", "best_tready.t_round", "best_tready.t_ready", "best_tready.Ns",
+              "best_tready.lam_max", "lam_cap", "lam_sync"],
+  "out": "results/scalability_power.csv"
+}

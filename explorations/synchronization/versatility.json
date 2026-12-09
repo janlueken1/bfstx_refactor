@@ -1,0 +1,15 @@
+{
+  "name": "versatility",
+  "description": "t_ready / t_round of fixed partition lengths over harvested power; lambda = rho (140) is the no-partitioning baseline",
+  "base": {
+    "radio": "NARROWBAND", "payload": 38,
+    "circuit": {"preset": "default", "efficiency_out": 0.85},
+    "protocol": {"type": "glossy", "H": 5, "R": 2, "E": 0},
+    "nodes": 20, "maxnodes": 20, "tsync": 2, "mode": "fsm"
+  },
+  "sweep": {"circuit.power": {"logspace": [100e-6, 10000e-6, 800]}},
+  "lambda": [10, 24, 26, 27, 60, 140],
+  "outputs": ["plan.sync_internal", "plan.lam_sync_at", "plan.Ns", "plan.t_round0", "plan.t_ready0",
+              "plan.t_round", "plan.t_ready"],
+  "out": "results/versatility.csv"
+}

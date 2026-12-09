@@ -1,0 +1,47 @@
+{
+  "name": "lammax",
+  "description": "lambda_cap over capacitance / energy budget for each PHY and payload",
+  "base": {
+    "radio": "BLE1M",
+    "payload": 38,
+    "circuit": {
+      "preset": "default",
+      "efficiency_out": 0.85
+    },
+    "protocol": {
+      "type": "glossy",
+      "H": 5,
+      "R": 2,
+      "E": 0
+    },
+    "nodes": 500,
+    "tsync": 100,
+    "mode": "fsm"
+  },
+  "sweep": {
+    "radio": [
+      "BLE1M",
+      "UWB",
+      "NARROWBAND"
+    ],
+    "payload": [
+      2,
+      38,
+      127
+    ],
+    "circuit.capacitance": {
+      "logspace": [
+        1e-05,
+        0.05,
+        100
+      ]
+    }
+  },
+  "outputs": [
+    "energy_budget",
+    "lam_cap",
+    "lam_sync",
+    "lam_max"
+  ],
+  "out": "results/lammax.csv"
+}

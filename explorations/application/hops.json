@@ -1,0 +1,14 @@
+{
+  "name": "hops",
+  "description": "t_ready and round energy over network diameter H for fixed partition lengths; no sync (clock drift 0), as in the paper",
+  "base": {
+    "radio": "NARROWBAND", "payload": 38,
+    "circuit": {"preset": "default", "efficiency_out": 0.85, "capacitance": 33e-3},
+    "protocol": {"type": "glossy", "H": 5, "R": 2, "E": 0},
+    "nodes": 20, "maxnodes": 20, "tsync": 1e9, "mode": "fsm"
+  },
+  "sweep": {"protocol.H": {"range": [1, 20]}},
+  "lambda": [10, 13, 21],
+  "outputs": ["rho", "plan.Np", "plan.t_ready0", "plan.e_round0", "plan.sequence"],
+  "out": "results/hops.csv"
+}

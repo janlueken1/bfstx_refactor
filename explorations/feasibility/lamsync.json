@@ -1,0 +1,13 @@
+{
+  "name": "lamsync",
+  "description": "lambda_sync over harvested power for several tsync (33 mF default circuit)",
+  "base": {
+    "radio": "NARROWBAND", "payload": 38,
+    "circuit": {"preset": "default", "efficiency_out": 0.85},
+    "protocol": {"type": "glossy", "H": 5, "R": 2, "E": 0},
+    "nodes": 100, "maxnodes": 100, "tsync": 100, "mode": "fsm"
+  },
+  "sweep": {"tsync": [1, 2, 4, 8, 16], "circuit.power": {"logspace": [10e-6, 2000e-6, 300]}},
+  "outputs": ["atom", "lam_cap", "lam_sync"],
+  "out": "results/lamsync.csv"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "comparison",
+  "description": "best plan (min t_ready) over capacitance for each PHY: t_ready, t_round, chosen lambda vs lambda_cap",
+  "base": {
+    "radio": "BLE1M", "payload": 38,
+    "circuit": {"preset": "default", "efficiency_out": 0.85},
+    "protocol": {"type": "glossy", "H": 5, "R": 2, "E": 0},
+    "nodes": 20, "maxnodes": 20, "tsync": 2, "mode": "fsm"
+  },
+  "sweep": {"radio": ["BLE1M", "UWB", "NARROWBAND"], "circuit.capacitance": {"logspace": [10e-6, 50000e-6, 500]}},
+  "outputs": ["energy_budget", "best_tready.lam", "best_tready.t_round", "best_tready.t_ready", "best_tready.Ns",
+              "best_tready.lam_cap", "best_tready.lam_sync", "lam_sync_full"],
+  "out": "results/comparison.csv"
+}

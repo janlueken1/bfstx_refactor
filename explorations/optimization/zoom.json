@@ -1,0 +1,13 @@
+{
+  "name": "zoom",
+  "description": "best t_round when optimising for t_round vs t_ready, 200-500 uF, NARROWBAND",
+  "base": {
+    "radio": "NARROWBAND", "payload": 38,
+    "circuit": {"preset": "default", "efficiency_out": 0.85},
+    "protocol": {"type": "glossy", "H": 5, "R": 2, "E": 0},
+    "nodes": 20, "maxnodes": 20, "tsync": 2, "mode": "fsm"
+  },
+  "sweep": {"circuit.capacitance": {"logspace": [200e-6, 500e-6, 250]}},
+  "outputs": ["energy_budget", "best_tround.t_round", "best_tready.t_round"],
+  "out": "results/zoom.csv"
+}

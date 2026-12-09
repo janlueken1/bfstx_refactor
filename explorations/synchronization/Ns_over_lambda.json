@@ -1,0 +1,48 @@
+{
+  "name": "Ns_over_lambda",
+  "description": "Per-lambda sync overhead, round and ready time for several tsync (paper: tsyncreal, tround, tready, N_s)",
+  "base": {
+    "radio": "NARROWBAND",
+    "payload": 38,
+    "circuit": {
+      "preset": "default",
+      "efficiency_out": 0.85
+    },
+    "protocol": {
+      "type": "glossy",
+      "H": 5,
+      "R": 2,
+      "E": 0
+    },
+    "nodes": 20,
+    "maxnodes": 20,
+    "tsync": 60,
+    "mode": "fsm",
+    "max_weight": "energy_budget"
+  },
+  "sweep": {
+    "tsync": [
+      1,
+      2,
+      100
+    ]
+  },
+  "lambda": {
+    "mode": "costmap_sync",
+    "extend": 1
+  },
+  "outputs": [
+    "rho",
+    "lam_max",
+    "plan.Ns",
+    "plan.Np",
+    "plan.Np_sync",
+    "plan.t_round",
+    "plan.t_ready",
+    "plan.t_sync_real",
+    "plan.t_partition",
+    "plan.t_charge",
+    "plan.valid_for_sync"
+  ],
+  "out": "results/Ns_over_lambda.csv"
+}
